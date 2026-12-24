@@ -23,15 +23,13 @@ Use cenários reproduzíveis com dados sintéticos. Os códigos da tabela são o
 | CT17 | Excluir chave ativa | 204; situação EXCLUIDA e vaga liberada |
 | CT18 | Excluir chave inexistente ou de outra conta | 404 |
 | CT19 | Cadastrar novamente valor excluído com nova solicitação | 201 |
-| CT20 | Mock retorna 503 | 503; não criar chave ativa nem evento de sucesso |
+| CT20 | Mock retorna 503 | 503; não criar chave ativa |
 | CT21 | Mock demora além do timeout | 504; permitir retomar com mesmo identificador; não assumir ausência externa |
-| CT22 | Mesma solicitação e mesmos parâmetros | Mesmo resultado sem duplicar vínculo ou histórico |
+| CT22 | Mesma solicitação e mesmos parâmetros | Mesmo resultado sem duplicar vínculo |
 | CT23 | Mesmo identificador, parâmetros diferentes | 409 |
-| CT24 | Cadastro e exclusão bem-sucedidos | Um evento lógico por operação |
-| CT25 | Consumir o mesmo evento duas vezes | Apenas um registro no histórico |
-| CT26 | Kafka indisponível após confirmação | Estado local preservado; falha registrada e procedimento de recuperação documentado |
-| CT27 | Exclusão externa falha | Chave permanece ativa localmente |
-| CT28 | Subir ambiente com Compose e executar cenário de ponta a ponta | Evidência de API, MongoDB, mock e Kafka funcionando |
+| CT24 | Exclusão externa falha | Chave permanece ativa localmente |
+| CT25 | Subir ambiente com Compose e executar cenário de ponta a ponta | Evidência de API, MongoDB e mock funcionando |
+| CT26 | Apresentar diagrama de arquitetura | Link acessível no PR final, componentes, comunicação e justificativas documentados |
 
 ## Definição de pronto
 
@@ -39,4 +37,4 @@ Use cenários reproduzíveis com dados sintéticos. Os códigos da tabela são o
 - Testes unitários de validação e serviços, mais evidências dos cenários integrados.
 - Nenhum dado real ou segredo versionado.
 - Documentação de execução reproduzível e link para Swagger.
-- Solicitação de alteração revisada; alterações justificadas.
+- Link do diagrama na solicitação de alteração final; decisões técnicas justificadas.

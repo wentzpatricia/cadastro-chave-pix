@@ -5,8 +5,8 @@
 3. Faça commits pequenos com mensagens claras em português, por exemplo `feat: implementar cadastro de cliente`.
 4. Execute os testes e revise o diff antes de enviar.
 5. Envie a branch e abra um Pull Request para main.
-6. Explique mudanças, requisitos atendidos, testes, decisões e limitações. Aguarde revisão e aplique os ajustes solicitados antes do merge.
+6. Explique mudanças, requisitos atendidos, testes, decisões e limitações. Na entrega final, inclua o link do seu diagrama do Draw.io na descrição do PR.
 
-Se o repositório estiver sem permissão de escrita para o desenvolvedor, use um fork e abra o PR a partir dele, ou solicite acesso à pessoa mantenedora. Não faça commits diretamente na main.
+Se o repositório estiver sem permissão de escrita para o desenvolvedor, use um fork e abra o PR a partir dele,. Não faça commits diretamente na main.
 
 Não suba dados pessoais reais, credenciais, configurações privadas ou arquivos de ambiente com segredos. Não tente acessar o DICT oficial. A documentação e o domínio próprio devem ser escritos em português; mantenha o contrato externo original.

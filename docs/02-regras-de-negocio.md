@@ -33,7 +33,7 @@ Fontes: [API DICT 2.13.0](https://www.bcb.gov.br/content/estabilidadefinanceira/
 | RD09 | Exclusão lógica preserva histórico, libera a vaga na conta e permite novo registro do mesmo valor, com novo RequestId. |
 | RD10 | A chave pertence à conta indicada: não consultar ou excluir uma chave de outra conta. |
 | RD11 | Validar e reservar o identificador da operação antes da chamada externa; repetir a mesma operação usando o mesmo RequestId, inclusive após timeout. Em resposta incerta, permitir nova tentativa sem presumir que o DICT não processou. |
-| RD12 | Eventos de sucesso só após confirmação e gravação local; histórico deduplicado por identificador de evento. |
+| RD12 | Preservar o registro das chaves excluídas com a respectiva data de exclusão, sem duplicar os vínculos em novas tentativas da mesma solicitação. |
 | RD13 | Não utilizar dados reais, segredos, certificados ou logs com CPF, telefone, e-mail e XML completo. |
 
 A autenticação, a validação oficial da Receita, a assinatura XML e as políticas completas de segurança do Pix são simplificadas. A implementação não deve ser apresentada como compatível com produção.

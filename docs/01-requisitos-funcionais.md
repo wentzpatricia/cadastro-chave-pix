@@ -18,16 +18,13 @@ O ator do desafio é um operador de testes representando um titular de conta ind
 | RF06 | Consultar chave própria | Consultar por identificador local; não expor dados de outra conta. |
 | RF07 | Excluir chave própria | Solicitar remoção ao simulador; após confirmação, marcar como excluída. |
 | RF08 | Integrar com DICT simulado | Enviar e receber XML conforme a operação oficial; tratar erros e indisponibilidade. |
-| RF09 | Publicar eventos Kafka | Publicar cadastro ou exclusão confirmados. |
-| RF10 | Consumir eventos Kafka | Registrar histórico assíncrono, sem duplicação por identificador do evento. |
-| RF11 | Consultar histórico | Retornar eventos da conta, ordenados por data. |
-| RF12 | Executar e testar localmente | Documentar a API, testes e execução com Docker Compose. |
+| RF09 | Executar e testar localmente | Documentar a API, testes e execução com Docker Compose. |
+| RF10 | Documentar arquitetura | Elaborar diagrama no Draw.io, justificar decisões e informar o link no PR de entrega. |
 
 ## Opcional, apenas após o núcleo funcionar
 
 - Consulta de vínculo no DICT simulado para estudo de uma futura iniciação de pagamento, usando cabeçalhos fictícios exigidos pelo contrato. Não criar uma consulta pública irrestrita por CPF/e-mail/telefone.
 - Testes de integração automatizados com Testcontainers.
-- Reprocessamento confiável de eventos pendentes (padrão Outbox).
 
 ## Fora do escopo
 

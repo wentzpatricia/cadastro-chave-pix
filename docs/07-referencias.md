@@ -27,8 +27,6 @@ Consulta às fontes do Banco Central em 21/12/2026. Verifique a versão e atuali
 | [Maven](https://maven.apache.org/guides/getting-started/) | Dependências e build |
 | [Spring Data MongoDB](https://docs.spring.io/spring-data/mongodb/reference/) | Repositórios e consultas |
 | [MongoDB](https://www.mongodb.com/docs/manual/) | Documentos e índices parciais/únicos |
-| [Kafka](https://kafka.apache.org/documentation/) | Tópicos e consumidores |
-| [Spring Kafka](https://docs.spring.io/spring-kafka/reference/) | Integração Java |
 | [Docker](https://docs.docker.com/get-started/) | Imagens e containers |
 | [Docker Compose](https://docs.docker.com/compose/) | Ambiente multi-container |
 | [WireMock](https://wiremock.org/docs/) | Simulador HTTP e cenários |

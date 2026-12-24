@@ -15,7 +15,6 @@ Os caminhos abaixo são propostas do desafio, não são endpoints do Banco Centr
 | GET | /api/v1/contas/{id}/chaves-pix | 200 |
 | GET | /api/v1/contas/{id}/chaves-pix/{idChave} | 200 |
 | DELETE | /api/v1/contas/{id}/chaves-pix/{idChave} | 204 |
-| GET | /api/v1/contas/{id}/eventos-chaves | 200 |
 
 ### Exemplo de cadastro
 
@@ -102,34 +101,17 @@ O serviço simulado é separado da aplicação. Deve manter o conjunto de víncu
 | chaves_pix | id, idConta, tipo, valor, situacao, idSolicitacao, dataCriacao, dataExclusao, dataConsentimento |
 | verificacoes | id, idConta, tipo, valor, codigo (preferencialmente hash), expiraEm, utilizada |
 | solicitacoes_cadastro | idSolicitacao, resumoDosParametros, situacao, idChave, dados necessários para retomar |
-| eventos_chaves | idEvento, idChave, idConta, tipoEvento, tipoChave, dataOcorrencia |
 
-CPF e identificador da solicitação: índices únicos; chaves: unicidade de valor ATIVO (índice parcial); histórico: unicidade de idEvento. Indexar conta/situação. Para concorrência nas cinco vagas, documentar e testar serialização ou reserva atômica por conta; se não for possível no prazo, declarar a limitação (execução de estudo sem concorrência). Não armazenar CPF como número.
+CPF e identificador da solicitação: índices únicos; chaves: unicidade de valor ATIVO (índice parcial). Indexar conta/situação. Para concorrência nas cinco vagas, documentar e testar serialização ou reserva atômica por conta; se não for possível no prazo, declarar a limitação (execução de estudo sem concorrência). Não armazenar CPF como número.
 
-## 4. Kafka
+Falha na persistência local após sucesso externo exige retomar com o mesmo RequestId, sem presumir que a chave não exista no simulador.
 
-Tópico `eventos-chaves-pix`, chave de partição idConta, grupo consumidor `auditoria-chaves-pix`. Publicar eventos somente após escrita confirmada. O consumidor grava o histórico de modo idempotente por idEvento. Exemplo:
-
-```json
-{
-  "idEvento": "evento-ficticio",
-  "tipoEvento": "CHAVE_CADASTRADA",
-  "idChave": "chave-ficticia",
-  "idConta": "conta-ficticia",
-  "tipoChave": "EMAIL",
-  "dataOcorrencia": "2026-12-01T12:00:00Z"
-}
-```
-
-A exclusão gera CHAVE_EXCLUIDA. Não publicar valor da chave, CPF ou nome. Considerar entrega pelo menos uma vez; confirmar processamento após escrita, tratar falha do consumidor e não duplicar auditoria.
-
-MongoDB e Kafka não compartilham uma transação: falha na publicação após persistência não deve desfazer um vínculo confirmado nem apresentar falso erro de cadastro. Registrar falha de publicação sem dados sensíveis e documentar recuperação manual/reenvio com idEvento estável; Outbox é evolução opcional. Falha local após sucesso externo também exige retomar com o mesmo RequestId, sem presumir inexistência.
-
-## 5. Requisitos não funcionais
+## 4. Requisitos não funcionais
 
 - Java 21, versão estável do Spring Boot compatível e Maven; anotar versões escolhidas.
-- Spring Web, Validation, Spring Data MongoDB, Spring Kafka; OpenAPI/Swagger e testes JUnit/Mockito.
+- Spring Web, Validation, Spring Data MongoDB; OpenAPI/Swagger e testes JUnit/Mockito.
 - Organização em camadas, DTOs, serviços, repositórios, cliente HTTP e tratamento centralizado de exceções.
-- Docker Compose com aplicação, MongoDB, Kafka (modo KRaft, se compatível) e simulador; rede isolada, portas de administração restritas ao ambiente local, volumes e configuração por ambiente.
+- Docker Compose com aplicação, MongoDB e simulador; rede isolada, portas de administração restritas ao ambiente local, volumes e configuração por ambiente.
+- Elaborar e justificar o diagrama de arquitetura no Draw.io; incluir seu link na descrição do PR final.
 - Documentar comando para iniciar, testar, popular dados fictícios e limpar ambiente local. Não publicar credenciais.
-- Testes unitários de regras; evidência de integração HTTP, persistência e consumo de eventos.
+- Testes unitários de regras; evidência de integração HTTP e persistência.
